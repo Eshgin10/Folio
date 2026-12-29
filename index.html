@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio One — A pocket AI voice recorder</title>
+<meta name="description" content="Meet Folio One, a pocket AI recorder concept. Explore the hardware and turn a sample voice memo into a summary and action list.">
+<meta name="theme-color" content="#f3efe6">
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+</svg>
+<header id="top">
+<a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">folio</a>
+<nav id="links"><a href="#demo">How it works</a><a href="#design">Design</a><a href="#faq">FAQ</a></nav>
+<a class="button" href="#demo">Try the demo <svg><use href="#arrow"/></svg></a>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+</header>
+<main>
+<section class="hero">
+<div class="eyebrow"><span class="dot"></span> Folio One &nbsp; / &nbsp; AI voice recorder</div>
+<h1>Think out <em>loud.</em></h1>
+<p>One press captures your voice. Folio turns it into<br class="wide"> clear notes, decisions, and next steps.</p>
+<div class="stage">
+<div class="sound" aria-hidden="true"></div>
+<a class="device" href="#demo" aria-label="Explore the recorder demo">
+<img src="hand.webp" alt="Folio One in hand, with a round red record button and champagne finish" width="1254" height="1254" fetchpriority="high">
+<span></span>
+</a>
+<div class="left"><div class="eyebrow">01 &nbsp; / &nbsp; Capture</div><p>Keep your phone away.<br> Stay in the conversation.</p></div>
+<a class="slip" href="#demo">
+<span class="line"><svg><use href="#mic"/></svg> Voice memo <small>00:18</small></span>
+<span class="mini" aria-hidden="true"></span>
+<span class="line">View AI notes <svg><use href="#arrow"/></svg></span>
+</a>
+</div>
+</section>
+<section class="studio" id="demo">
+<div class="eyebrow"><span class="dot"></span> 02 &nbsp; / &nbsp; The listening room</div>
+<h2>One thought.<br>Three ways to <em>use it.</em></h2>
+<p class="intro">Pick a sample memo and see what Folio makes of it.</p>
+<div class="console">
+<div class="library">
+<div class="eyebrow">Sample recordings</div>
+<div id="memos" role="group" aria-label="Sample recordings"></div>
+</div>
+<div class="paper">
+<div class="toolbar">
+<div role="group" aria-label="Note format" id="formats">
+<button aria-pressed="true">Summary</button><button aria-pressed="false">Transcript</button><button aria-pressed="false">Tasks</button>
+</div>
+<button id="clip" aria-label="Copy note"><svg><use href="#copy"/></svg></button>
+</div>
+<article aria-live="polite"></article>
+<div class="status"><span>Folio AI &nbsp; / &nbsp; Example output</span><span role="status" id="copied"></span></div>
+</div>
+</div>
+</section>
+<section id="design">
+<div class="photo">
+<img src="desk.webp" loading="lazy" alt="The recorder on a leather desk in sunlight" width="1536" height="1024">
+<button aria-controls="detail" aria-pressed="true" aria-label="Record button">01</button>
+<button aria-controls="detail" aria-pressed="false" aria-label="Recording light">02</button>
+<button aria-controls="detail" aria-pressed="false" aria-label="USB-C port">03</button>
+</div>
+<div class="details">
+<div class="eyebrow">03 &nbsp; / &nbsp; Industrial design</div>
+<h2>Made for<br> <em>muscle memory.</em></h2>
+<p>At 58 mm across, Folio fits in the palm of your hand. Find the button by touch and keep your eyes on the person speaking.</p>
+<div id="detail" aria-live="polite"></div>
+<div class="steps"><button aria-label="Previous detail"><svg><use href="#arrow"/></svg></button><button aria-label="Next detail"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section id="faq">
+<div><div class="eyebrow">04 &nbsp; / &nbsp; FAQ</div><h2>Small <em>details.</em></h2></div>
+<div class="questions">
+<details open><summary>Can I buy Folio One?</summary><p>Folio One is a product design concept. The recorder and companion app are still conceptual, and orders are closed.</p></details>
+<details><summary>Does the demo record my voice?</summary><p>No. It uses three written examples with prepared notes. It never requests microphone access or sends any audio.</p></details>
+<details><summary>How would I take a note?</summary><p>Press the red button once to start and again to finish. In the proposed app, each memo opens with its transcript, a summary, and a list of tasks.</p></details>
+<details><summary>Can I take the notes with me?</summary><p>Yes. Choose a sample and a format in the demo, then use the copy button to paste that version into your notes app.</p></details>
+</div>
+</section>
+</main>
+<footer><a href="#top" class="logo"><img src="mark.svg" width="38" height="38" alt="">folio</a><span>Product concept by <a href="https://eshgin.com/">Eshgin</a></span><a href="#top">Back to top ↑</a></footer>
+</body></html>
