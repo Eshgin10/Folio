@@ -1,6 +1,20 @@
 const $ = selector => document.querySelector(selector)
 const all = selector => [...document.querySelectorAll(selector)]
 
+function wave(selector, count) {
+  const box = $(selector)
+  for (let i = 0; i < count; i++) {
+    const x = i / count
+    const bar = document.createElement('i')
+    const envelope = selector === '.mini' ? 1 : .16 + .84 * Math.sin(x * Math.PI * 6 + .8) ** 4
+    bar.style.setProperty('--h', (2 + envelope * (17 + 70 * Math.sin(i * 42.37) ** 2)) + '%')
+    bar.style.setProperty('--delay', (-4 * x - (i % 7) / 8) + 's')
+    box.append(bar)
+  }
+}
+wave('.sound', 185)
+wave('.mini', 45)
+
 const menu = $('#menu')
 function toggle(open) {
   $('#links').classList.toggle('open', open)
@@ -124,3 +138,9 @@ compare.onclick = () => {
     ))
   }
 }
+
+$('.slip').onclick = () => $('#memos button:last-child').click()
+const heroObserver = new IntersectionObserver(([entry]) => {
+  $('.hero').classList.toggle('paused', !entry.isIntersecting)
+})
+heroObserver.observe($('.hero'))

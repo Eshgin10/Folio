@@ -14,6 +14,7 @@
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></symbol>
 </svg>
 <header id="top">
 <a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">folio</a>
@@ -25,21 +26,16 @@
 <section class="hero">
 <h1>A memory for <em>home.</em></h1>
 <p>Press Folio One and say what to remember.<br class="wide"> Anyone at home can ask for it later.</p>
-<div class="device">
-<svg class="echo" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-<defs>
-<path id="voice" vector-effect="non-scaling-stroke" d="M0 104 C110 104 135 38 224 80 S338 189 427 106 S531 36 600 100 S749 190 828 104 S945 40 1014 91 S1142 104 1200 100"/>
-</defs>
-<use href="#voice" transform="translate(0 -35) scale(1 1.35)"/>
-<use href="#voice" transform="translate(0 -20) scale(1 1.2)"/>
-<use href="#voice" transform="translate(0 -5) scale(1 1.05)"/>
-<use href="#voice" transform="translate(0 10) scale(1 .9)"/>
-<use href="#voice" transform="translate(0 25) scale(1 .75)"/>
-<use href="#voice" transform="translate(0 40) scale(1 .6)"/>
-<use href="#voice" transform="translate(0 55) scale(1 .45)"/>
-<use href="#voice" transform="translate(0 70) scale(1 .3)"/>
-</svg>
-<img src="hand.webp" alt="Folio One in hand, with a round red button and champagne finish" width="1254" height="1254" fetchpriority="high">
+<div class="stage">
+<div class="sound" aria-hidden="true"></div>
+<a class="device" href="#demo" aria-label="Explore the recorder demo">
+<img src="hand.webp" alt="Folio One in hand, with a round red record button and champagne finish" width="1254" height="1254" fetchpriority="high">
+</a>
+<a class="slip" href="#demo">
+<span class="line"><svg><use href="#mic"/></svg> Memory saved <small>00:02</small></span>
+<span class="mini" aria-hidden="true"></span>
+<span class="line">Ask Folio <svg><use href="#arrow"/></svg></span>
+</a>
 </div>
 </section>
 <section id="moments">
