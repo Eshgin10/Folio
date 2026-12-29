@@ -55,26 +55,6 @@ $('#ask').onsubmit = event => {
 query.value = memories[0].question
 answer(0)
 
-// Keep the interactive example and the household's answer in sync for this visit.
-const original = { ...memories[0] }
-const update = $('#update')
-$('#move').onclick = () => {
-  const packed = update.classList.toggle('packed')
-  if (!reduce.matches) {
-    $('.passports').animate([{ translate:'0 0' }, { translate:'0 -60%' }, { translate:'0 0' }], { duration:950, easing:'ease-in-out' })
-  }
-  Object.assign(memories[0], packed ? {
-    answer: 'In the carry-on bag.',
-    quote: '“I packed the passports in the carry-on bag.”',
-    when: 'just now'
-  } : original)
-  $('#move').textContent = packed ? 'Put them back' : 'Pack the passports'
-  $('#update figcaption').textContent = packed
-    ? '“The passports are in the carry-on bag.”'
-    : '“The passports are in the blue box.”'
-  if ($('#memos button').getAttribute('aria-pressed') === 'true') answer(0)
-}
-
 // Map the pinned section's travel to the 21 days between saving and asking.
 const story = $('#story')
 const sticky = $('.sticky')
