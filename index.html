@@ -14,8 +14,6 @@
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
 </svg>
 <header id="top">
 <a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">folio</a>
@@ -25,31 +23,18 @@
 </header>
 <main>
 <section class="hero">
-<div class="eyebrow"><span class="dot"></span> Folio One &nbsp; / &nbsp; AI memory button</div>
 <h1>A memory for <em>home.</em></h1>
-<p>Press the button and say what you want to remember.<br class="wide"> Weeks later, anyone at home can ask.</p>
-<div class="stage">
-<div class="sound" aria-hidden="true"></div>
-<a class="device" href="#demo" aria-label="Explore the recorder demo">
-<img src="hand.webp" alt="Folio One in hand, with a round red record button and champagne finish" width="1254" height="1254" fetchpriority="high">
-<span></span>
-</a>
-<div class="left"><div class="eyebrow">01 &nbsp; / &nbsp; Capture</div><p>“I lent Marta the drill.”</p></div>
-<a class="slip" href="#demo">
-<span class="line"><svg><use href="#mic"/></svg> Memory saved <small>00:02</small></span>
-<span class="mini" aria-hidden="true"></span>
-<span class="line">Ask Folio <svg><use href="#arrow"/></svg></span>
-</a>
+<p>Press Folio One and say what to remember.<br class="wide"> Anyone at home can ask for it later.</p>
+<div class="device">
+<img src="hand.webp" alt="Folio One in hand, with a round red button and champagne finish" width="1254" height="1254" fetchpriority="high">
 </div>
 </section>
 <section id="moments">
-<div class="eyebrow">02 &nbsp; / &nbsp; Everyday memories</div>
 <h2>Little things that <em>slip away.</em></h2>
-<p class="intro">Tap a memory to see what someone else can ask.</p>
 <div class="scenes">
-<button aria-pressed="false"><span class="still"></span><span class="category">01 / Where</span><span class="words">“I put the passports in the blue box in the wardrobe.”</span><span class="flip">Reveal question</span></button>
-<button aria-pressed="false"><span class="still"></span><span class="category">02 / When</span><span class="words">“The milk’s opened.”</span><span class="flip">Reveal question</span></button>
-<button aria-pressed="false"><span class="still"></span><span class="category">03 / Who</span><span class="words">“I lent Marta the drill.”</span><span class="flip">Reveal question</span></button>
+<figure><span class="still"></span><figcaption class="words">“I put the passports in the blue box in the wardrobe.”</figcaption></figure>
+<figure><span class="still"></span><figcaption class="words">“The milk’s opened.”</figcaption></figure>
+<figure><span class="still"></span><figcaption class="words">“I lent Marta the drill.”</figcaption></figure>
 </div>
 </section>
 <section class="journey" id="story" aria-label="How a saved memory works">
@@ -59,68 +44,59 @@
 <span>Day</span><strong>01</strong>
 </div>
 <div class="story-copy">
-<div class="eyebrow">03 &nbsp; / &nbsp; A memory in time</div>
 <h2>Say it once.<br>Ask <em>weeks later.</em></h2>
 <div class="exchange">
-<p><small>Day 01 &nbsp; / &nbsp; Alex saves</small>“I put the passports in the blue box in the wardrobe.”</p>
-<p><small>Day 22 &nbsp; / &nbsp; Sam asks</small>“Where are the passports?”</p>
+<p><small>Alex saves</small>“I put the passports in the blue box in the wardrobe.”</p>
+<p><small>Sam asks</small>“Where are the passports?”</p>
 <p><small>Folio answers</small>“In the blue box in the wardrobe.”</p>
 </div>
 </div>
 </div>
 </section>
 <section class="studio" id="demo">
-<div class="eyebrow"><span class="dot"></span> 04 &nbsp; / &nbsp; Interactive demo</div>
-<h2>Go ahead. <em>Ask Folio.</em></h2>
-<p class="intro">Choose a question or type one about the three saved memories.</p>
+<h2>Ask <em>Folio.</em></h2>
+<p class="intro">Try a sample question or write your own about the passports, milk, or drill.</p>
 <div class="console">
 <div class="library">
-<div class="eyebrow">Try asking</div>
 <div id="memos" role="group" aria-label="Questions"></div>
 </div>
 <div class="paper">
 <form id="ask">
-<input id="query" type="text" required maxlength="160" placeholder="Where are the passports?" aria-label="Ask about a saved memory" autocomplete="off">
+<input id="query" type="text" required maxlength="160" placeholder="Ask about a memory" aria-label="Ask about a saved memory" autocomplete="off">
 <button aria-label="Ask Folio"><svg><use href="#arrow"/></svg></button>
 </form>
 <article aria-live="polite"></article>
-<div class="status"><span>Sample memories only</span><span role="status" id="copied"></span><button id="clip" aria-label="Copy answer"><svg><use href="#copy"/></svg></button></div>
 </div>
 </div>
 </section>
 <section id="household">
 <img loading="lazy" src="home.webp" width="1672" height="941" alt="Folio next to the house keys in a tray by the front door">
-<div><div class="eyebrow">05 &nbsp; / &nbsp; Shared at home</div>
-<h2>One button.<br><em>Everyone’s<br>memory.</em></h2>
-<p>Leave Folio by the door. Anyone at home can press to save a detail or ask a question. Even when the person who saved it is out.</p>
-<a class="button" href="#demo">Try a question <svg><use href="#arrow"/></svg></a>
+<div><h2>Shared by <em>design.</em></h2>
+<p>Everyone who can reach Folio can ask it a question. Keep it in a shared space and save only what you’d tell the whole household.</p>
 </div>
 </section>
 
 <section id="design">
 <div class="photo">
 <img src="desk.webp" loading="lazy" alt="The recorder on a leather desk in sunlight" width="1536" height="1024">
-<button aria-controls="detail" aria-pressed="true" aria-label="Record button">01</button>
-<button aria-controls="detail" aria-pressed="false" aria-label="Recording light">02</button>
-<button aria-controls="detail" aria-pressed="false" aria-label="USB-C port">03</button>
 </div>
 <div class="details">
-<div class="eyebrow">06 &nbsp; / &nbsp; Industrial design</div>
 <h2>Made for<br> <em>muscle memory.</em></h2>
-<p>At 58 mm across, Folio fits in the palm of your hand. A single press starts a memory or a question. The amber light tells you when Folio is listening.</p>
-<div id="detail" aria-live="polite"></div>
-<div class="steps"><button aria-label="Previous detail"><svg><use href="#arrow"/></svg></button><button aria-label="Next detail"><svg><use href="#arrow"/></svg></button></div>
+<dl>
+<dt>58 mm wide</dt><dd>Small enough to hold in one hand.</dd>
+<dt>Recessed button</dt><dd>Find the record button by touch.</dd>
+<dt>Amber light</dt><dd>See when the microphone is on.</dd>
+<dt>USB-C</dt><dd>Charge with a standard cable.</dd>
+</dl>
 </div>
 </section>
 <section id="faq">
-<div><div class="eyebrow">07 &nbsp; / &nbsp; FAQ</div><h2>Good <em>questions.</em></h2></div>
-<div class="questions">
-<details open><summary>Can I buy Folio One?</summary><p>Folio One is a product design concept. The physical device isn’t available for purchase.</p></details>
+<div><div class="questions">
+<details open><summary>Can I buy Folio One?</summary><p>Folio One is a design concept and isn’t available for purchase.</p></details>
 <details><summary>Does the demo record my voice?</summary><p>No. The demo matches keywords to three prepared answers. Questions stay in your browser. It never requests microphone access or sends any audio.</p></details>
-<details><summary>Who can ask about a memory?</summary><p>Anyone with access to the button at home could ask. Save shared details like where you put a box, and keep passwords or other sensitive information private.</p></details>
 <details><summary>Can Folio tell if something has moved?</summary><p>Folio can only recall what someone told it. If you move the passports, press the button and say where you put them this time.</p></details>
 </div>
 </section>
 </main>
-<footer><a href="#top" class="logo"><img src="mark.svg" width="38" height="38" alt="">folio</a><span>Product concept by <a href="https://eshgin.com/">Eshgin</a></span><a href="#top">Back to top ↑</a></footer>
+<footer><a href="#top" class="logo"><img src="mark.svg" width="38" height="38" alt="">folio</a><span>Product concept by <a href="https://eshgin.com/">Eshgin</a></span></footer>
 </body></html>
