@@ -30,57 +30,56 @@ document.addEventListener('keydown', e => {
 })
 matchMedia('(max-width:760px)').onchange = () => toggle(false)
 
-const memos = [
-  {
-    label: 'Team meeting', time: '00:18', title: 'The first print run',
-    summary: 'The studio chose uncoated paper for the first 200 copies. Mira will request a new proof today, ahead of the team review on Thursday.',
-    transcript: '“Let’s go with the uncoated stock. The photos look softer on it, which I like. Mira, could you ask for a new proof today? We’ll look at it together on Thursday before we print the first two hundred.”',
-    tasks: ['Mira — request a proof on uncoated paper today.', 'Team — review the proof on Thursday.', 'Print 200 copies after approval.']
-  },
-  {
-    label: 'Field note', time: '00:14', title: 'Light at the station',
-    summary: 'The west platform gets a narrow band of light around five. A wide lens could capture the shadows across the whole wall.',
-    transcript: '“It’s just gone five and there’s this stripe of sunlight on the west platform. I should come back tomorrow with the wide lens. Try a frame with the entire wall in shadow except for that stripe.”',
-    tasks: ['Bring the wide lens to the west platform tomorrow at five.', 'Frame the entire wall and its band of light.']
-  },
-  {
-    label: 'Personal idea', time: '00:12', title: 'A family cookbook',
-    summary: 'Build a family cookbook around handwritten recipes and the stories behind them. Start with Grandma’s lemon cake.',
-    transcript: '“What if each recipe had a story next to it? I’ll call Dad tonight about Grandma’s lemon cake. And I need to scan those handwritten cards before I give them back.”',
-    tasks: ['Call Dad tonight about Grandma’s lemon cake.', 'Scan the recipe cards before returning them.']
-  }
+const memories = [
+  { question: 'Where are the passports?', answer: 'In the blue box in the wardrobe.', when: '3 weeks ago', match: /\b(passports?|wardrobe|blue box|travel documents?)\b/i },
+  { question: 'When did we open the milk?', answer: 'The milk was opened on Monday at 8:15 am.', when: 'Monday, 8:15 am', match: /\b(milk|carton|bottle|dairy)\b/i },
+  { question: 'Who has the drill?', answer: 'Marta borrowed the drill.', when: '12 days ago', match: /\b(drill|marta|tool|borrowed|lent)\b/i }
 ]
-let selected = 0
-let format = 0
-const formats = all('#formats button')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const cards = all('.scenes button')
 const article = $('article')
-function render() {
-  const memo = memos[selected]
-  $('#copied').textContent = ''
-  all('#memos button').forEach((btn, i) => btn.setAttribute('aria-pressed', i === selected))
-  formats.forEach((btn, i) => btn.setAttribute('aria-pressed', i === format))
-  const heading = document.createElement('h3')
-  heading.textContent = memo.title
-  const body = document.createElement(format === 2 ? 'ul' : 'p')
-  if (format === 2) {
-    for (const task of memo.tasks) {
-      const item = document.createElement('li')
-      item.textContent = task
-      body.append(item)
-    }
-  } else body.textContent = format === 0 ? memo.summary : memo.transcript
-  article.replaceChildren(heading, body)
+const query = $('#query')
+function reveal(el) {
+  if (!reduce.matches) el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:420,easing:'ease-out'})
 }
-memos.forEach((memo, index) => {
+function answer(index) {
+  const match = memories[index]
+  $('#copied').textContent = ''
+  $('#clip').hidden = !match
+  all('#memos button').forEach((btn, i) => btn.setAttribute('aria-pressed', i === index))
+  const heading = document.createElement('h3')
+  const source = document.createElement('p')
+  const tag = document.createElement('small')
+  heading.textContent = match ? match.answer : 'I couldn’t match that memory.'
+  tag.textContent = match ? 'Saved ' + match.when : 'Demo'
+  source.textContent = match ? match.quote : 'Try asking about the passports, the milk, or the drill.'
+  article.replaceChildren(heading, tag, source)
+  reveal(article)
+}
+memories.forEach((memo, index) => {
+  const card = cards[index]
+  const words = card.querySelector('.words')
+  memo.quote = words.textContent
+  card.onclick = () => {
+    const open = card.getAttribute('aria-pressed') !== 'true'
+    card.setAttribute('aria-pressed', open)
+    words.textContent = open ? memo.question : memo.quote
+    card.querySelector('.flip').textContent = open ? 'Show memory' : 'Reveal question'
+    reveal(words)
+  }
   const button = document.createElement('button')
-  button.innerHTML = '<svg aria-hidden="true"><use href="#mic"/></svg>' + memo.label + '<small>' + memo.time + '</small>'
-  button.onclick = () => { selected = index; render() }
+  button.textContent = memo.question
+  button.onclick = () => { query.value = memo.question; answer(index) }
   $('#memos').append(button)
 })
-formats.forEach((button, index) => {
-  button.onclick = () => { format = index; render() }
-})
-render()
+$('#ask').onsubmit = event => {
+  event.preventDefault()
+  const index = memories.findIndex(m => m.match.test(query.value))
+  answer(index)
+}
+answer(0)
+$('.slip').onclick = () => $('#memos button:last-child').click()
+
 $('#clip').onclick = async () => {
   try {
     await navigator.clipboard.writeText(article.innerText)
@@ -95,8 +94,8 @@ $('#clip').onclick = async () => {
 }
 
 const parts = [
-  ['The record button', 'A recessed metal disc gives your thumb a place to land. Press once to record and again to finish.'],
-  ['The amber light', 'A single warm light stays on for the entire recording, so everyone at the table can see when the microphone is active.'],
+  ['The record button', 'A recessed metal disc gives your thumb a place to land. Press once, then speak. Folio would save a statement or respond to a question.'],
+  ['The amber light', 'A single warm light stays on for each voice request, so everyone at the table can see when the microphone is active.'],
   ['The charging port', 'A USB-C port sits on the bottom edge. Plug in the same cable you use for your laptop to charge between sessions.']
 ]
 let current = 0
@@ -110,3 +109,61 @@ function show(index) {
 pins.forEach((button, index) => { button.onclick = () => show(index) })
 all('.steps button').forEach((button, i) => { button.onclick = () => show(current + (i ? 1 : -1)) })
 show(0)
+
+
+// Map the pinned section's travel to the 21 days between saving and asking.
+const story = $('#story')
+const sticky = $('.sticky')
+const dial = $('.dial')
+const days = $('.clock strong')
+const exchange = all('.exchange p')
+for (let i = 0; i < 120; i++) {
+  const tick = document.createElement('i')
+  tick.style.setProperty('--angle', i * 3 + 'deg')
+  tick.style.setProperty('--length', (i % 5 ? 4 + 8 * Math.sin(i * .21) ** 4 : 15) + '%')
+  dial.append(tick)
+}
+let scheduled = false
+const clamp = x => Math.min(1, Math.max(0, x))
+function paint() {
+  scheduled = false
+  const rect = story.getBoundingClientRect()
+  if (rect.top > innerHeight || rect.bottom < 0) return
+  const travel = rect.height - sticky.offsetHeight
+  const progress = reduce.matches || travel < 10 ? 1 : clamp(-rect.top / travel)
+  const day = Math.round(21 * clamp(progress * 1.45)) + 1
+  if (days.textContent !== String(day).padStart(2,'0')) days.textContent = String(day).padStart(2,'0')
+  sticky.style.setProperty('--turn', (clamp(progress * 1.45) * 315) + 'deg')
+  exchange.forEach((text, i) => {
+    const value = i ? clamp((progress - (i === 1 ? .46 : .7)) * 6) : 1
+    text.style.opacity = .18 + .82 * value
+    text.style.transform = 'translateY(' + 16 * (1 - value) + 'px)'
+  })
+}
+function schedule() {
+  if (scheduled) return
+  scheduled = true
+  requestAnimationFrame(paint)
+}
+addEventListener('scroll', schedule, {passive:true})
+addEventListener('resize', schedule)
+reduce.addEventListener('change',schedule)
+schedule()
+
+const enter = new IntersectionObserver(items => {
+  for (const {target, isIntersecting} of items) {
+    if (!isIntersecting) continue
+    enter.unobserve(target)
+    if (reduce.matches) continue
+    const order = Math.max(0,cards.indexOf(target))
+    target.animate([
+      {clipPath:'inset(18% 0 82% round 18px)',transform:'translateY(30px)'},
+      {clipPath:'inset(0 round 18px)',transform:'translateY(0)'}
+    ],{duration:880,delay:order*110,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})
+  }
+},{threshold:.08})
+;[...cards,$('.console'),$('.photo'),$('#household > div')].forEach(el => enter.observe(el))
+const heroObserver = new IntersectionObserver(([entry]) => {
+  $('.hero').classList.toggle('paused', !entry.isIntersecting)
+})
+heroObserver.observe($('.hero'))

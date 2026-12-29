@@ -1,8 +1,8 @@
 # Folio One
 
-An original landing page for a fictional AI voice recorder. [Explore the concept](https://eshgin10.github.io/Folio/).
+An original landing page for a household AI memory button concept. [Explore the concept](https://eshgin10.github.io/Folio/).
 
-The memo explorer uses prepared examples. There is no microphone access, upload, recording service, or checkout.
+The question demo uses local keyword matching on three prepared examples. There is no microphone access, upload, recording service, or checkout.
 
 Static HTML, CSS, and JavaScript. Serve the repository root with a local HTTP server. GitHub Pages serves the root of main.
 

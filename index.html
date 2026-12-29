@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folio One — A pocket AI voice recorder</title>
-<meta name="description" content="Meet Folio One, a pocket AI recorder concept. Explore the hardware and turn a sample voice memo into a summary and action list.">
-<meta name="theme-color" content="#f3efe6">
+<title>Folio One — Shared memory for your home</title>
+<meta name="description" content="Press, speak, and ask weeks later. Explore Folio One, a shared AI memory button for the things your household wants to remember.">
+<meta name="theme-color" content="#f3f6f1">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -19,50 +19,84 @@
 </svg>
 <header id="top">
 <a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">folio</a>
-<nav id="links"><a href="#demo">How it works</a><a href="#design">Design</a><a href="#faq">FAQ</a></nav>
+<nav id="links"><a href="#moments">Memories</a><a href="#story">How it works</a><a href="#design">Design</a><a href="#faq">FAQ</a></nav>
 <a class="button" href="#demo">Try the demo <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </header>
 <main>
 <section class="hero">
-<div class="eyebrow"><span class="dot"></span> Folio One &nbsp; / &nbsp; AI voice recorder</div>
-<h1>Think out <em>loud.</em></h1>
-<p>One press captures your voice. Folio turns it into<br class="wide"> clear notes, decisions, and next steps.</p>
+<div class="eyebrow"><span class="dot"></span> Folio One &nbsp; / &nbsp; AI memory button</div>
+<h1>A memory for <em>home.</em></h1>
+<p>Press the button and say what you want to remember.<br class="wide"> Weeks later, anyone at home can ask.</p>
 <div class="stage">
 <div class="sound" aria-hidden="true"></div>
 <a class="device" href="#demo" aria-label="Explore the recorder demo">
 <img src="hand.webp" alt="Folio One in hand, with a round red record button and champagne finish" width="1254" height="1254" fetchpriority="high">
 <span></span>
 </a>
-<div class="left"><div class="eyebrow">01 &nbsp; / &nbsp; Capture</div><p>Keep your phone away.<br> Stay in the conversation.</p></div>
+<div class="left"><div class="eyebrow">01 &nbsp; / &nbsp; Capture</div><p>“I lent Marta the drill.”</p></div>
 <a class="slip" href="#demo">
-<span class="line"><svg><use href="#mic"/></svg> Voice memo <small>00:18</small></span>
+<span class="line"><svg><use href="#mic"/></svg> Memory saved <small>00:02</small></span>
 <span class="mini" aria-hidden="true"></span>
-<span class="line">View AI notes <svg><use href="#arrow"/></svg></span>
+<span class="line">Ask Folio <svg><use href="#arrow"/></svg></span>
 </a>
 </div>
 </section>
-<section class="studio" id="demo">
-<div class="eyebrow"><span class="dot"></span> 02 &nbsp; / &nbsp; The listening room</div>
-<h2>One thought.<br>Three ways to <em>use it.</em></h2>
-<p class="intro">Pick a sample memo and see what Folio makes of it.</p>
-<div class="console">
-<div class="library">
-<div class="eyebrow">Sample recordings</div>
-<div id="memos" role="group" aria-label="Sample recordings"></div>
+<section id="moments">
+<div class="eyebrow">02 &nbsp; / &nbsp; Everyday memories</div>
+<h2>Little things that <em>slip away.</em></h2>
+<p class="intro">Tap a memory to see what someone else can ask.</p>
+<div class="scenes">
+<button aria-pressed="false"><span class="still"></span><span class="category">01 / Where</span><span class="words">“I put the passports in the blue box in the wardrobe.”</span><span class="flip">Reveal question</span></button>
+<button aria-pressed="false"><span class="still"></span><span class="category">02 / When</span><span class="words">“The milk’s opened.”</span><span class="flip">Reveal question</span></button>
+<button aria-pressed="false"><span class="still"></span><span class="category">03 / Who</span><span class="words">“I lent Marta the drill.”</span><span class="flip">Reveal question</span></button>
 </div>
-<div class="paper">
-<div class="toolbar">
-<div role="group" aria-label="Note format" id="formats">
-<button aria-pressed="true">Summary</button><button aria-pressed="false">Transcript</button><button aria-pressed="false">Tasks</button>
+</section>
+<section class="journey" id="story" aria-label="How a saved memory works">
+<div class="sticky">
+<div class="clock" aria-hidden="true">
+<div class="dial"></div><div class="needle"></div>
+<span>Day</span><strong>01</strong>
 </div>
-<button id="clip" aria-label="Copy note"><svg><use href="#copy"/></svg></button>
+<div class="story-copy">
+<div class="eyebrow">03 &nbsp; / &nbsp; A memory in time</div>
+<h2>Say it once.<br>Ask <em>weeks later.</em></h2>
+<div class="exchange">
+<p><small>Day 01 &nbsp; / &nbsp; Alex saves</small>“I put the passports in the blue box in the wardrobe.”</p>
+<p><small>Day 22 &nbsp; / &nbsp; Sam asks</small>“Where are the passports?”</p>
+<p><small>Folio answers</small>“In the blue box in the wardrobe.”</p>
 </div>
-<article aria-live="polite"></article>
-<div class="status"><span>Folio AI &nbsp; / &nbsp; Example output</span><span role="status" id="copied"></span></div>
 </div>
 </div>
 </section>
+<section class="studio" id="demo">
+<div class="eyebrow"><span class="dot"></span> 04 &nbsp; / &nbsp; Interactive demo</div>
+<h2>Go ahead. <em>Ask Folio.</em></h2>
+<p class="intro">Choose a question or type one about the three saved memories.</p>
+<div class="console">
+<div class="library">
+<div class="eyebrow">Try asking</div>
+<div id="memos" role="group" aria-label="Questions"></div>
+</div>
+<div class="paper">
+<form id="ask">
+<input id="query" type="text" required maxlength="160" placeholder="Where are the passports?" aria-label="Ask about a saved memory" autocomplete="off">
+<button aria-label="Ask Folio"><svg><use href="#arrow"/></svg></button>
+</form>
+<article aria-live="polite"></article>
+<div class="status"><span>Sample memories only</span><span role="status" id="copied"></span><button id="clip" aria-label="Copy answer"><svg><use href="#copy"/></svg></button></div>
+</div>
+</div>
+</section>
+<section id="household">
+<img loading="lazy" src="home.webp" width="1672" height="941" alt="Folio next to the house keys in a tray by the front door">
+<div><div class="eyebrow">05 &nbsp; / &nbsp; Shared at home</div>
+<h2>One button.<br><em>Everyone’s<br>memory.</em></h2>
+<p>Leave Folio by the door. Anyone at home can press to save a detail or ask a question. Even when the person who saved it is out.</p>
+<a class="button" href="#demo">Try a question <svg><use href="#arrow"/></svg></a>
+</div>
+</section>
+
 <section id="design">
 <div class="photo">
 <img src="desk.webp" loading="lazy" alt="The recorder on a leather desk in sunlight" width="1536" height="1024">
@@ -71,20 +105,20 @@
 <button aria-controls="detail" aria-pressed="false" aria-label="USB-C port">03</button>
 </div>
 <div class="details">
-<div class="eyebrow">03 &nbsp; / &nbsp; Industrial design</div>
+<div class="eyebrow">06 &nbsp; / &nbsp; Industrial design</div>
 <h2>Made for<br> <em>muscle memory.</em></h2>
-<p>At 58 mm across, Folio fits in the palm of your hand. Find the button by touch and keep your eyes on the person speaking.</p>
+<p>At 58 mm across, Folio fits in the palm of your hand. A single press starts a memory or a question. The amber light tells you when Folio is listening.</p>
 <div id="detail" aria-live="polite"></div>
 <div class="steps"><button aria-label="Previous detail"><svg><use href="#arrow"/></svg></button><button aria-label="Next detail"><svg><use href="#arrow"/></svg></button></div>
 </div>
 </section>
 <section id="faq">
-<div><div class="eyebrow">04 &nbsp; / &nbsp; FAQ</div><h2>Small <em>details.</em></h2></div>
+<div><div class="eyebrow">07 &nbsp; / &nbsp; FAQ</div><h2>Good <em>questions.</em></h2></div>
 <div class="questions">
-<details open><summary>Can I buy Folio One?</summary><p>Folio One is a product design concept. The recorder and companion app are still conceptual, and orders are closed.</p></details>
-<details><summary>Does the demo record my voice?</summary><p>No. It uses three written examples with prepared notes. It never requests microphone access or sends any audio.</p></details>
-<details><summary>How would I take a note?</summary><p>Press the red button once to start and again to finish. In the proposed app, each memo opens with its transcript, a summary, and a list of tasks.</p></details>
-<details><summary>Can I take the notes with me?</summary><p>Yes. Choose a sample and a format in the demo, then use the copy button to paste that version into your notes app.</p></details>
+<details open><summary>Can I buy Folio One?</summary><p>Folio One is a product design concept. The physical device isn’t available for purchase.</p></details>
+<details><summary>Does the demo record my voice?</summary><p>No. The demo matches keywords to three prepared answers. Questions stay in your browser. It never requests microphone access or sends any audio.</p></details>
+<details><summary>Who can ask about a memory?</summary><p>Anyone with access to the button at home could ask. Save shared details like where you put a box, and keep passwords or other sensitive information private.</p></details>
+<details><summary>Can Folio tell if something has moved?</summary><p>Folio can only recall what someone told it. If you move the passports, press the button and say where you put them this time.</p></details>
 </div>
 </section>
 </main>
