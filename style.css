@@ -227,46 +227,100 @@ small{font-size:14px;font-weight:550}
 
 
 .album{
-  text-align:center;
-  padding:clamp(82px,10vw,190px) 0 clamp(68px,8vw,156px);
+  --page:#f9edda;
+  background:var(--page);
   overflow:clip;
-  background:radial-gradient(ellipse at 50% 20%,#fffaf1,transparent 70%),#f8ead6;
+  padding:clamp(64px,7vw,144px) var(--pad);
 }
-.prints{display:grid;place-items:center}
+.spread{
+  position:relative;
+  width:min(100%,1600px);
+  margin:auto;
+  aspect-ratio:1.75;
+  container-type:inline-size;
+}
 .prints span{
-  grid-area:1/1;
-  width:min(24vw,390px);
-  aspect-ratio:1/1.1;
-  padding:clamp(6px,.84vw,14px);
-  padding-bottom:min(3.2vw,52px);
-  background:#fffdf6;
-  border-radius:3px;
-  box-shadow:0 20px 34px -12px #51290e3b,0 2px 6px #441c091f;
-  transform:translateX(var(--x)) rotate(var(--angle));
+  position:absolute;
+  overflow:hidden;
 }
 .prints span::before{
   content:'';
   display:block;
-  aspect-ratio:1;
   background:url(sunday.webp) var(--image) center / 300% 100% no-repeat;
+  width:100%;
+  aspect-ratio:1;
 }
-.prints span:first-child{--x:-93%;--angle:-10deg;--image:0%}
-.prints span:nth-child(2){--x:0%;--angle:2deg;--image:50%;z-index:1;margin-bottom:4vw}
-.prints span:last-child{--x:93%;--angle:10deg;--image:100%}
-.album h2{margin:clamp(42px,5vw,100px) auto 0;font-size:clamp(38px,5.6vw,112px);text-wrap:balance}
-.album em{white-space:nowrap}
-@media(max-width:760px){
-  .prints span{width:34vw;padding:1.2vw 1.2vw 4.6vw}
-  .prints span:first-child{--x:-79%}
-  .prints span:last-child{--x:79%}
-  .album h2{max-width:10em;font-size:clamp(36px,9vw,62px)}
+.family{
+  --image:50%;
+  top:4%;
+  left:0;
+  width:45%;
+  border-radius:36% 2% 2% 2%;
+}
+.pastry{
+  --image:0%;
+  width:24%;
+  aspect-ratio:1.82;
+  right:4%;
+  top:0;
+  border-radius:100px;
+}
+.pastry::before{transform:translateY(-21%)}
+.slice{
+  --image:100%;
+  width:23%;
+  bottom:0;
+  left:30%;
+  border-radius:50%;
+  border:clamp(6px, .85vw, 18px) solid var(--page);
+}
+.album h2{
+  position:absolute;
+  top:32%;
+  left:50%;
+  font-size:8.25cqw;
+  margin:0;
+  line-height:.97;
+  white-space:nowrap;
+}
+.album em{padding-left:.24em}
+.flourish{
+  position:absolute;
+  left:53%;
+  top:63%;
+  width:37%;
+  height:auto;
+  stroke:var(--accent);
+  stroke-width:2;
+}
+@media(max-width:700px){
+  .spread{aspect-ratio:.58}
+  .family{width:85%;top:0;left:8%}
+  .pastry{width:44%;left:-2%;top:39%;z-index:1;border:5px solid var(--page)}
+  .slice{width:42%;left:61%;bottom:0}
+  .album h2{left:2%;top:56%;font-size:16cqw}
+  .flourish{width:42%;left:17%;top:82%;transform:scaleX(-1)}
 }
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
-    .prints span{animation:unfold linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
-    @keyframes unfold{from{transform:translateY(12%) rotate(-3deg)}to{transform:translateX(var(--x)) rotate(var(--angle))}}
+    .spread{view-timeline-name:--album}
+    .prints span,.flourish path{
+      animation:print-in linear both;
+      animation-timeline:--album;
+      animation-range:entry 0% cover 42%;
+    }
+    .pastry{--drift:-12%}
+    .slice{--drift:18%}
+    .flourish path{
+      stroke-dasharray:1;
+      animation-name:draw-line;
+      animation-range:cover 24% cover 49%;
+    }
+    @keyframes print-in{from{translate:0 var(--drift,6%)}to{translate:0 0}}
+    @keyframes draw-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   }
 }
+
 #places{padding:clamp(72px,8vw,156px) var(--pad)}
 #places p{font-size:clamp(17px,1.35vw,23px);color:#705342;text-wrap:pretty}
 #places{background:#f4e4d0}
