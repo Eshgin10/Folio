@@ -107,3 +107,20 @@ const enter = new IntersectionObserver(items => {
   }
 },{threshold:.08})
 ;[...cards,$('.console'),$('.photo'),$('#household > div'),...all('#places figure')].forEach(el => enter.observe(el))
+
+const compare = $('#compare')
+const comparison = $('#comparison')
+compare.onclick = () => {
+  const open = comparison.hidden
+  comparison.hidden = !open
+  $('.scale-stage img').hidden = open
+  compare.setAttribute('aria-expanded', String(open))
+  compare.textContent = open ? 'Back to product' : 'Compare with a phone'
+  if (!reduce.matches) {
+    const subjects = open ? all('#comparison figure') : [$('.scale-stage img')]
+    subjects.forEach((subject, i) => subject.animate(
+      [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 420, delay: i * 75, fill: 'backwards', easing: 'ease-out' }
+    ))
+  }
+}
