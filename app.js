@@ -115,8 +115,8 @@ const enter = new IntersectionObserver(items => {
     if (reduce.matches) continue
     const order = Math.max(0,cards.indexOf(target))
     target.animate([
-      {clipPath:'inset(18% 0 82% round 18px)',transform:'translateY(30px)'},
-      {clipPath:'inset(0 round 18px)',transform:'translateY(0)'}
+      {clipPath:'inset(18% 0 82% round 6px)',transform:'translateY(30px)'},
+      {clipPath:'inset(0 round 6px)',transform:'translateY(0)'}
     ],{duration:880,delay:order*110,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'})
   }
 },{threshold:.08})
@@ -144,3 +144,20 @@ const heroObserver = new IntersectionObserver(([entry]) => {
   $('.hero').classList.toggle('paused', !entry.isIntersecting)
 })
 heroObserver.observe($('.hero'))
+
+const parts = all('.parts button')
+const pointer = $('.pointer')
+// Normalized anchor coordinates in the exploded illustration.
+const anchors = [[54,9], [54.3,36.5], [59,53], [55,88]]
+parts.forEach((button, index) => {
+  button.onclick = () => {
+    parts.forEach(item => {
+      item.setAttribute('aria-pressed', item === button)
+      item.nextElementSibling.hidden = item !== button
+    })
+    pointer.style.left = anchors[index][0] + '%'
+    pointer.style.top = anchors[index][1] + '%'
+    pointer.textContent = button.firstElementChild.textContent
+    reveal(button.nextElementSibling)
+  }
+})

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Folio One — Shared memory for your home</title>
 <meta name="description" content="Press, speak, and ask weeks later. Explore Folio One, a shared AI memory button for the things your household wants to remember.">
-<meta name="theme-color" content="#fcf4e8">
+<meta name="theme-color" content="#f4f1e9">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -18,33 +18,68 @@
 </svg>
 <header id="top">
 <a class="logo" href="#top"><img src="mark.svg" alt="" width="38" height="38">folio</a>
-<nav id="links"><a href="#moments">Memories</a><a href="#story">How it works</a><a href="#design">Design</a><a href="#faq">FAQ</a></nav>
+<nav id="links"><a href="#design">Hardware</a><a href="#story">How it works</a><a href="#moments">At home</a><a href="#faq">FAQ</a></nav>
 <a class="button" href="#demo">Try the demo <svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
 </header>
 <main>
 <section class="hero">
-<h1>A memory for <em>home.</em></h1>
-<p>Press Folio One and say what to remember.<br class="wide"> Anyone at home can ask for it later.</p>
+<div class="model"><i></i> Folio One</div>
+<h1>Your home,<br><em>remembered.</em></h1>
+<p>One AI memory button for the whole household.<br> Press to save a detail. Ask about it weeks later.</p>
+<div class="actions">
+<a class="button" href="#design">Explore Folio <svg><use href="#arrow"/></svg></a>
+<a class="button secondary" href="#story">How it works</a>
+</div>
 <div class="stage">
+<svg class="traces" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <g id="trunk">
+      <path d="M-5 35H182q10 0 10 10v70q0 10 10 10h500M-5 76H86q10 0 10 10v64q0 10 10 10h614M-5 220h346q10 0 10-10v-8q0-10 10-10h358M-5 342h142q10 0 10-10v-60q0-10 10-10h255q10 0 10-10v-82q0-10 10-10h300"/>
+      <path d="M-5 295h214q10 0 10 10v55q0 10 10 10h131q10 0 10-10v-40q0-10 10-10h93q10 0 10-10v-50q0-10 10-10h191"/>
+      <g class="contacts"><circle cx="96" cy="111" r="4"/><circle cx="283" cy="125" r="4"/><circle cx="422" cy="212" r="4"/><circle cx="294" cy="370" r="4"/><circle cx="51" cy="220" r="4"/></g>
+    </g>
+    <path id="signal" pathLength="100" d="M-5 35H182q10 0 10 10v70q0 10 10 10h500"/>
+  </defs>
+  <use href="#trunk"/><use href="#trunk" transform="translate(1440 0) scale(-1 1)"/>
+  <use class="pulse" href="#signal"/><use class="pulse return" href="#signal" transform="translate(1440 0) scale(-1 1)"/>
+</svg>
 <div class="sound" aria-hidden="true"></div>
 <a class="device" href="#demo" aria-label="Explore the recorder demo">
 <img src="hand.webp" alt="Folio One in hand, with a round red record button and champagne finish" width="1254" height="1254" fetchpriority="high">
 </a>
-<a class="slip" href="#demo">
+<div class="record">
 <span class="line"><svg><use href="#mic"/></svg> Memory saved <small>00:02</small></span>
 <span class="mini" aria-hidden="true"></span>
-<span class="line">Ask Folio <svg><use href="#arrow"/></svg></span>
+<span>“I lent Marta the drill.”</span>
+</div>
+<a class="slip" href="#demo">
+<span class="line"><img src="mark.svg" width="20" height="20" alt=""> Folio One <small>12 days later</small></span>
+<span class="question">Who has the drill?</span>
+<span class="line">Marta borrowed it. <svg><use href="#arrow"/></svg></span>
 </a>
 </div>
 </section>
-<section id="moments">
-<h2>Little things that <em>slip away.</em></h2>
-<div class="scenes">
-<figure><span class="still"></span><figcaption class="words">“I put the passports in the blue box in the wardrobe.”</figcaption></figure>
-<figure><span class="still"></span><figcaption class="words">“The milk’s opened.”</figcaption></figure>
-<figure><span class="still"></span><figcaption class="words">“I lent Marta the drill.”</figcaption></figure>
+<section id="design" aria-labelledby="inside">
+<div class="details">
+<h2 id="inside">Inside <em>Folio One.</em></h2>
+<p>Select a part to see how it works.</p>
+<div class="parts" role="group" aria-label="Hardware details">
+<button type="button" aria-pressed="true"><span>01</span>Recessed button</button>
+<p>Press the brushed metal disc to speak. Its recessed edge makes it easy to find by touch.</p>
+<button type="button" aria-pressed="false"><span>02</span>Amber light</button>
+<p hidden>The indicator lights up while the microphone is on, so everyone nearby can see when Folio is listening.</p>
+<button type="button" aria-pressed="false"><span>03</span>Control board</button>
+<p hidden>The switch sits directly beneath the disc. A press starts a voice session and turns on the light.</p>
+<button type="button" aria-pressed="false"><span>04</span>USB-C port</button>
+<p hidden>Plug a standard USB-C cable into the lower edge to charge Folio without covering the button.</p>
 </div>
+</div>
+<figure class="photo">
+<img src="exploded.webp" loading="lazy" alt="Exploded concept showing the red button, faceplate, circuit board and charging port" width="1254" height="1254">
+<div class="pointer" aria-hidden="true">01</div>
+<figcaption>Folio One &nbsp; / &nbsp; Concept assembly</figcaption>
+</figure>
 </section>
 <section class="journey" id="story" aria-label="How a saved memory works">
 <div class="sticky">
@@ -67,6 +102,7 @@
 <p class="intro">Try a sample question or write your own about the passports, milk, or drill.</p>
 <div class="console">
 <div class="library">
+<div class="caption">Sample questions</div>
 <div id="memos" role="group" aria-label="Questions"></div>
 </div>
 <div class="paper">
@@ -74,8 +110,17 @@
 <input id="query" type="text" required maxlength="160" placeholder="Ask about a memory" aria-label="Ask about a saved memory" autocomplete="off">
 <button aria-label="Ask Folio"><svg><use href="#arrow"/></svg></button>
 </form>
+<div class="caption"><img src="mark.svg" width="24" height="24" alt="">Folio One</div>
 <article aria-live="polite"></article>
 </div>
+</div>
+</section>
+<section id="moments">
+<h2>Things worth <em>remembering.</em></h2>
+<div class="scenes">
+<figure><span class="still"></span><figcaption class="words">“I put the passports in the blue box in the wardrobe.”</figcaption></figure>
+<figure><span class="still"></span><figcaption class="words">“The milk’s opened.”</figcaption></figure>
+<figure><span class="still"></span><figcaption class="words">“I lent Marta the drill.”</figcaption></figure>
 </div>
 </section>
 <section id="update" class="album" aria-labelledby="last-slice">
@@ -91,10 +136,18 @@
   </svg>
 </div>
 </section>
-<section id="household">
-<img loading="lazy" src="home.webp" width="1672" height="941" alt="Folio next to the house keys in a tray by the front door">
-<div><h2>Shared by <em>design.</em></h2>
-<p>Everyone who can reach Folio can ask it a question. Keep it in a shared space and save only what you’d tell the whole household.</p>
+<section id="portrait" aria-labelledby="product-name">
+<div class="scale-copy">
+<h2 id="product-name">How small<br> is <em>Folio?</em></h2>
+<p>Folio is 58 mm across. It takes up about a third of a phone’s space on your desk.</p>
+<button id="compare" type="button" aria-expanded="false" aria-controls="comparison">Compare with a phone</button>
+</div>
+<div class="scale-stage">
+<img src="portrait.webp" alt="Champagne gold memory button with a brushed red disc and a glowing amber light" width="1672" height="941" loading="lazy">
+<div id="comparison" hidden>
+<figure class="phone"><div></div><figcaption>Phone<span>72 × 150 mm</span></figcaption></figure>
+<figure class="recorder"><div></div><figcaption>Folio One<span>58 × 58 mm</span></figcaption></figure>
+</div>
 </div>
 </section>
 <section id="places">
@@ -110,32 +163,10 @@
 </figure>
 </div>
 </section>
-<section id="design">
-<div class="photo">
-<img src="desk.webp" loading="lazy" alt="The recorder on a leather desk in sunlight" width="1536" height="1024">
-</div>
-<div class="details">
-<h2>Made for<br> <em>muscle memory.</em></h2>
-<dl>
-<dt>58 mm wide</dt><dd>Small enough to hold in one hand.</dd>
-<dt>Recessed button</dt><dd>Find the record button by touch.</dd>
-<dt>Amber light</dt><dd>See when the microphone is on.</dd>
-<dt>USB-C</dt><dd>Charge with a standard cable.</dd>
-</dl>
-</div>
-</section>
-<section id="portrait" aria-labelledby="product-name">
-<div class="scale-copy">
-<h2 id="product-name">How small<br> is <em>Folio?</em></h2>
-<p>Folio is 58 mm across. It takes up about a third of a phone’s space on your desk.</p>
-<button id="compare" type="button" aria-expanded="false" aria-controls="comparison">Compare with a phone</button>
-</div>
-<div class="scale-stage">
-<img src="portrait.webp" alt="Champagne gold memory button with a brushed red disc and a glowing amber light" width="1672" height="941" loading="lazy">
-<div id="comparison" hidden>
-<figure class="phone"><div></div><figcaption>Phone<span>72 × 150 mm</span></figcaption></figure>
-<figure class="recorder"><div></div><figcaption>Folio One<span>58 × 58 mm</span></figcaption></figure>
-</div>
+<section id="household">
+<img loading="lazy" src="home.webp" width="1672" height="941" alt="Folio next to the house keys in a tray by the front door">
+<div><h2>Shared by <em>design.</em></h2>
+<p>Everyone who can reach Folio can ask it a question. Keep it in a shared space and save only what you’d tell the whole household.</p>
 </div>
 </section>
 <section id="faq">
